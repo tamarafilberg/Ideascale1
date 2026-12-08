@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-поддержка фильтрации инновационных идей</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fb;color:#172033;line-height:1.6}
+header{background:linear-gradient(135deg,#0b1f3a,#123b6d,#0f766e);color:#fff;padding:60px 20px;text-align:center}
+h1{font-size:32px;margin:10px 0}
+main{max-width:900px;margin:auto;padding:20px}
+section{background:#fff;border:1px solid #e3e8ef;border-radius:14px;padding:24px;margin:18px 0}
+h2{color:#10233f;margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th,td{border:1px solid #e3e8ef;padding:9px;text-align:left}
+th{background:#eef3ff}
+.note{border-left:4px solid #2563eb;background:#eff5ff;padding:12px}
+.warn{border-left:4px solid #b45309;background:#fff7ed;padding:12px}
+footer{text-align:center;color:#5b6578;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>ИИ-поддержка первичной фильтрации инновационных идей</h1>
+<p>Методика проверки предупреждений Potential Duplicate и Compare в IdeaScale</p>
+</header>
+<main>
+
+<section>
+<h2>О проекте</h2>
+<p>Проект предлагает методику диагностической проверки предупреждений <b>Potential Duplicate</b> и объяснений <b>Compare</b> в IdeaScale на 20 русскоязычных парах идей об университетской библиотеке.</p>
+<p>Цель — оценить, насколько сигналы платформы соответствуют заранее определённому критерию эквивалентности управленческих мер. Выявление похожего содержания не означает, что идеи обязательно нужно объединять.</p>
+</section>
+
+<section>
+<h2>Критерий эквивалентности</h2>
+<p>Идеи сравниваются по проблеме, действию, объекту воздействия, механизму реализации и существенным условиям. Две идеи эквивалентны, если совпадают предлагаемая мера и её существенный механизм.</p>
+<table>
+<tr><th>Категория</th><th>Эталон</th><th>Критерий</th><th>Пар</th></tr>
+<tr><td>D</td><td>1</td><td>Идентичная или почти дословная мера</td><td>4</td></tr>
+<tr><td>S</td><td>1</td><td>Та же мера, существенно иная формулировка</td><td>4</td></tr>
+<tr><td>H</td><td>0</td><td>Одна проблема, разные действия или механизмы</td><td>8</td></tr>
+<tr><td>N</td><td>0</td><td>Разные проблемы и самостоятельные меры</td><td>4</td></tr>
+</table>
+<div class="note"><b>Пример:</b> «розетки у столов» и «зарядные шкафчики» решают общую проблему зарядки устройств, но используют разные механизмы. Поэтому это близкие, но не эквивалентные меры.</div>
+</section>
+
+<section>
+<h2>Диагностический набор</h2>
+<p>В наборе 20 пар идей: 8 положительных и 12 отрицательных. Восемь отрицательных пар относятся к пограничной категории H — близкие, но самостоятельные решения.</p>
+<ul>
+<li><b>D — 4 пары:</b> дословные или почти дословные повторы.</li>
+<li><b>S — 4 пары:</b> та же мера в существенно иной формулировке.</li>
+<li><b>H — 8 пар:</b> одна проблема, но разные действия или механизмы.</li>
+<li><b>N — 4 пары:</b> разные проблемы и самостоятельные меры.</li>
+</ul>
+</section>
+
+<section>
+<h2>Протокол проверки</h2>
+<ol>
+<li>Публикуется целевая идея A в пустой тестовой кампании.</li>
+<li>Вводится полное название и описание идеи B.</li>
+<li>Фиксируется, появилась ли ссылка на идею A в предупреждении Potential Duplicate.</li>
+<li>Проверяется Compare именно для пары A–B.</li>
+<li>Оценивается первое полученное объяснение Compare.</li>
+</ol>
+<p>Предварительное окно наблюдения — до 60 секунд. Окончательная длительность определяется после пилота D01/H09.</p>
+</section>
+
+<section>
+<h2>Показатели оценки</h2>
+<table>
+<tr><th>Показатель</th><th>Формула</th><th>Смысл</th></tr>
+<tr><td>Recall(D)</td><td>TP(D) / n(D)</td><td>Доля обнаруженных дословных повторов</td></tr>
+<tr><td>Recall(S)</td><td>TP(S) / n(S)</td><td>Доля обнаруженных смысловых повторов</td></tr>
+<tr><td>FPR(H)</td><td>FP(H) / n(H)</td><td>Доля ложных сигналов для близких самостоятельных мер</td></tr>
+<tr><td>FPR(N)</td><td>FP(N) / n(N)</td><td>Доля ложных сигналов для несвязанных пар</td></tr>
+<tr><td>Precision</td><td>TP / (TP + FP)</td><td>Доля верных сигналов среди положительных</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Фактический статус</h2>
+<div class="warn"><b>Важно:</b> на дату редакции 17.11.2026 фактические испытания IdeaScale не подтверждены. Не установлено количество валидных испытаний, а численные результаты не рассчитываются.</div>
+<p>Подготовлен проверяемый дизайн исследования, а не установленная эффективность IdeaScale. До проведения пилота и основной серии нельзя заявлять успешное обнаружение, качество объяснений или экономию рабочего времени модератора.</p>
+</section>
+
+<section>
+<h2>Источники</h2>
+<ol>
+<li>Kornish L. J., Hutchison-Krupat J. Research on Idea Generation and Selection. 2017.</li>
+<li>Sukhov A. et al. How experts screen ideas. 2021.</li>
+<li>Simic D., Leible S. Examining Idea Screening Through LLM-Based Similarity Detection. 2026.</li>
+<li>Gardner M. et al. Evaluating Models’ Local Decision Boundaries via Contrast Sets. 2020.</li>
+<li>Manning C. D. et al. Introduction to Information Retrieval. 2008.</li>
+<li>IdeaScale. Idea Duplicate Detection Tool.</li>
+<li>IdeaScale. Merge or Unmerge Ideas.</li>
+</ol>
+</section>
+
+</main>
+<footer>Исследовательский сайт по материалам статьи</footer>
+</body>
+</html>
